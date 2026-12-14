@@ -1,0 +1,487 @@
+/*
+ * Munder Remote wears the app's own look: the --cth tokens from
+ * src/renderer/src/design/tokens.css (light and dark), Press Start 2P for the
+ * small-caps labels, square corners, 1px ink hairlines and a hard drop shadow.
+ * Keep the token values in step with tokens.css.
+ */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('press-start-2p.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --cth-cream-50: #FFFDF5;
+  --cth-cream-100: #FFF8E7;
+  --cth-cream-200: #F4E9C7;
+  --cth-cream-300: #E8D9A0;
+  --cth-paper-100: #FCFAF0;
+  --cth-paper-200: #F0EAD2;
+  --cth-ink-900: #1A1320;
+  --cth-ink-700: #3D2E4A;
+  --cth-ink-500: #6B5878;
+  --cth-ink-300: #A899B5;
+  --cth-ink-100: #D9CFE0;
+  --cth-coral: #D96A62;  --cth-coral-light: #F3D3CD;
+  --cth-mint: #5CA97A;   --cth-mint-light: #D2E7DA;
+  --cth-sky: #4F9FAF;    --cth-sky-light: #CFE5E9;
+  --cth-lemon: #DCAB3C;  --cth-lemon-light: #F3E4BC;
+  --cth-lilac: #9482D3;  --cth-lilac-light: #E0DAF2;
+  --cth-status-idle: #A199AB;
+  --cth-status-working: #DCAB3C;
+  --cth-status-blocked: #D96A62;
+  --cth-status-success: #5CA97A;
+  --cth-on-accent: #1A1320;
+  --cth-shadow-hard: 3px 3px 0 rgba(26, 19, 32, 0.14);
+  --display: 'Press Start 2P', monospace;
+  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, "JetBrains Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cth-cream-50: #17171B;
+    --cth-cream-100: #1D1D22;
+    --cth-cream-200: #26262C;
+    --cth-cream-300: #313139;
+    --cth-paper-100: #1A1A1F;
+    --cth-paper-200: #222229;
+    --cth-ink-900: #DEDBD6;
+    --cth-ink-700: #B3B0AC;
+    --cth-ink-500: #96919F;
+    --cth-ink-300: #787684;
+    --cth-ink-100: #3E3D46;
+    --cth-coral: #E08C82;  --cth-coral-light: #3B2724;
+    --cth-mint: #74C096;   --cth-mint-light: #1E3227;
+    --cth-sky: #6FB3C4;    --cth-sky-light: #1F3238;
+    --cth-lemon: #CFAA57;  --cth-lemon-light: #332C1D;
+    --cth-lilac: #A896E3;  --cth-lilac-light: #2B2740;
+    --cth-status-idle: #6F6C77;
+    --cth-status-working: #D8B052;
+    --cth-status-blocked: #DF8078;
+    --cth-status-success: #6FB88B;
+    --cth-shadow-hard: 4px 4px 0 rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; border-radius: 0; }
+html, body { margin: 0; background: var(--cth-cream-50); color: var(--cth-ink-900); }
+body {
+  font: 15px/1.45 var(--ui);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 100vh;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+
+/* Pixel art stays pixel art at any scale. */
+canvas.px, img.px { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+.screen {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 12px) max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 100px) max(16px, env(safe-area-inset-left));
+}
+.screen.bare { padding-bottom: calc(env(safe-area-inset-bottom) + 24px); }
+
+/* ── labels in the brand face ─────────────────────────────────────────────── */
+.label, .section-title, .tile .label, nav.tabs button, .chip, .badge, .segments button, .code, .top h1, .card h2.px-title {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.top { display: flex; align-items: center; gap: 10px; margin: 6px 0 14px; }
+.top h1 { font-size: 12px; line-height: 20px; margin: 0; flex: 1; min-width: 0; text-transform: uppercase; overflow-wrap: anywhere; }
+.sub { color: var(--cth-ink-500); font: 12px/16px var(--mono); margin: -8px 0 16px; overflow-wrap: anywhere; }
+.section-title { font-size: 8px; line-height: 12px; text-transform: uppercase; color: var(--cth-ink-500); margin: 22px 2px 8px; }
+
+/* Square status marks, like the app's agent cards. */
+.dot { width: 8px; height: 8px; flex: none; background: var(--cth-status-idle); }
+.dot.on { background: var(--cth-status-success); }
+.dot.busy { background: var(--cth-status-working); }
+.dot.off { background: var(--cth-status-blocked); }
+
+/* ── surfaces ─────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--cth-paper-100);
+  box-shadow: inset 0 0 0 1px var(--cth-ink-300), var(--cth-shadow-hard);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.card h2 { font-size: 15px; line-height: 20px; margin: 0 0 6px; overflow-wrap: anywhere; }
+.card .meta { color: var(--cth-ink-500); font-size: 12px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 6px; }
+@media (min-width: 440px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile { background: var(--cth-paper-100); box-shadow: inset 0 0 0 1px var(--cth-ink-100); padding: 10px 10px 9px; min-width: 0; }
+.tile .label { font-size: 8px; line-height: 12px; color: var(--cth-ink-500); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .value { font: 600 20px/26px var(--ui); font-variant-numeric: tabular-nums; margin-top: 4px; overflow-wrap: break-word; }
+.tile .value small { font-size: 12px; font-weight: 500; color: var(--cth-ink-500); }
+.tile.alert { background: var(--cth-coral-light); box-shadow: inset 0 0 0 1px var(--cth-coral); }
+.tile.alert .value { color: var(--cth-coral); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 6px 3px; font-size: 8px; line-height: 10px; text-transform: uppercase;
+  background: var(--cth-cream-200); color: var(--cth-ink-700);
+  box-shadow: inset 0 0 0 1px var(--cth-ink-100); white-space: nowrap;
+}
+.chip.working { background: var(--cth-lemon-light); }
+.chip.blocked { background: var(--cth-coral-light); }
+.chip.idle { background: var(--cth-cream-200); }
+
+/* ── the team, like the agent bar at the bottom of the app ───────────────── */
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 480px) { .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.agent {
+  display: flex; gap: 10px; align-items: flex-start; min-width: 0;
+  background: var(--cth-paper-100); box-shadow: inset 0 0 0 1px var(--cth-ink-100); padding: 8px;
+}
+.agent.boss { background: var(--cth-lemon-light); box-shadow: inset 0 0 0 2px var(--cth-lemon); }
+.agent .who { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.agent .name { font: 9px/12px var(--display); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent .role { font-size: 11px; line-height: 14px; color: var(--cth-ink-500); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.portrait { flex: none; background: var(--cth-cream-200); box-shadow: inset 0 0 0 1px var(--cth-ink-100); }
+
+/* ── speech bubbles: a question comes out of whoever asked it ────────────── */
+.asker { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0 12px; }
+.bubble {
+  position: relative; flex: 1; min-width: 0;
+  background: var(--cth-cream-50); box-shadow: inset 0 0 0 2px var(--cth-ink-900);
+  padding: 10px 12px;
+}
+.bubble::before { /* the tail, in whole pixels */
+  content: ''; position: absolute; left: -8px; top: 16px; width: 8px; height: 8px;
+  background: linear-gradient(to right, transparent 0 2px, var(--cth-ink-900) 2px 4px, var(--cth-cream-50) 4px) top / 8px 2px no-repeat,
+              linear-gradient(to right, transparent 0 4px, var(--cth-ink-900) 4px 6px, var(--cth-cream-50) 6px) 0 2px / 8px 2px no-repeat,
+              linear-gradient(to right, transparent 0 6px, var(--cth-ink-900) 6px 8px) 0 4px / 8px 2px no-repeat;
+}
+.md p { margin: 0 0 8px; }
+.md p:last-child { margin-bottom: 0; }
+.md ul, .md ol { margin: 0 0 8px; padding-left: 20px; }
+.md code, .hint code, .steps code { font: 13px var(--mono); background: var(--cth-cream-200); padding: 1px 4px; overflow-wrap: anywhere; }
+
+/* ── inputs and PixelButtons ─────────────────────────────────────────────── */
+textarea, input[type="text"], select {
+  width: 100%; border: 0; background: var(--cth-paper-100);
+  box-shadow: inset 0 0 0 1px var(--cth-ink-300);
+  padding: 10px 12px; font-size: 16px; /* iOS zooms into anything smaller */
+}
+textarea { min-height: 80px; resize: vertical; }
+textarea:focus, input:focus, select:focus { outline: none; box-shadow: inset 0 0 0 2px var(--cth-ink-900); }
+label.field { display: block; font: 8px/12px var(--display); text-transform: uppercase; color: var(--cth-ink-500); margin: 12px 0 6px; }
+
+.btn {
+  appearance: none; border: 0; width: 100%; margin-top: 10px; min-height: 44px; padding: 0 16px; cursor: pointer;
+  font: 600 15px/1 var(--ui);
+  background: var(--cth-ink-900); color: var(--cth-cream-50);
+  box-shadow: inset 0 0 0 1px var(--cth-ink-900), 0 2px 0 var(--cth-ink-500);
+}
+.btn:active { transform: translateY(2px); box-shadow: inset 0 0 0 1px var(--cth-ink-900); }
+.btn:disabled { background: var(--cth-cream-300); color: var(--cth-ink-500); box-shadow: inset 0 0 0 1px var(--cth-ink-300); }
+.btn.ghost { background: var(--cth-cream-100); color: var(--cth-ink-900); box-shadow: inset 0 0 0 1px var(--cth-ink-300), 0 2px 0 var(--cth-ink-100); }
+.btn.danger { background: var(--cth-coral); color: var(--cth-on-accent); box-shadow: inset 0 0 0 1px var(--cth-ink-500), 0 2px 0 var(--cth-ink-300); }
+
+/* ── board ───────────────────────────────────────────────────────────────── */
+.segments { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+.segments button {
+  border: 0; background: var(--cth-paper-100); box-shadow: inset 0 0 0 1px var(--cth-ink-300);
+  padding: 8px 2px 7px; min-height: 54px; font-size: 7px; line-height: 10px; text-transform: uppercase;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; overflow: hidden;
+}
+.segments button .n { font: 600 18px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.segments button[aria-pressed="true"] { background: var(--cth-ink-900); color: var(--cth-cream-50); box-shadow: inset 0 0 0 1px var(--cth-ink-900); }
+.segments button.blocked .n { color: var(--cth-coral); }
+.segments button[aria-pressed="true"] .n { color: inherit; }
+
+.task summary { list-style: none; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
+.task summary::-webkit-details-marker { display: none; }
+.task summary .grow { flex: 1; min-width: 0; }
+.task .detail { margin-top: 10px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.task .detail b { display: block; font: 8px/12px var(--display); text-transform: uppercase; color: var(--cth-ink-500); margin-top: 10px; }
+.task.s-blocked { box-shadow: inset 4px 0 0 var(--cth-coral), inset 0 0 0 1px var(--cth-ink-300), var(--cth-shadow-hard); }
+.task.s-doing { box-shadow: inset 4px 0 0 var(--cth-lemon), inset 0 0 0 1px var(--cth-ink-300), var(--cth-shadow-hard); }
+.task.s-todo { box-shadow: inset 4px 0 0 var(--cth-sky), inset 0 0 0 1px var(--cth-ink-300), var(--cth-shadow-hard); }
+.task.s-done { box-shadow: inset 4px 0 0 var(--cth-mint), inset 0 0 0 1px var(--cth-ink-300), var(--cth-shadow-hard); }
+
+.row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--cth-ink-100); }
+.row:first-child { border-top: 0; padding-top: 0; }
+.row:last-child { padding-bottom: 0; }
+.row .grow { flex: 1; min-width: 0; }
+.row .name { font: 9px/12px var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+.row .role { color: var(--cth-ink-500); font-size: 12px; margin-top: 4px; }
+
+.empty { text-align: center; color: var(--cth-ink-500); padding: 26px 12px; }
+.hint { color: var(--cth-ink-500); font-size: 13px; }
+.error { color: var(--cth-coral); font-size: 13px; margin-top: 8px; }
+.steps { margin: 8px 0 0; padding-left: 20px; }
+.steps li { margin-bottom: 6px; }
+
+/* ── pairing ─────────────────────────────────────────────────────────────── */
+.hero { display: flex; gap: 12px; align-items: flex-end; margin: 4px 0 16px; }
+.hero .bubble { margin-bottom: 20px; font-size: 14px; }
+.code {
+  font-size: 28px; line-height: 36px; text-align: center; padding: 18px 0 8px;
+  letter-spacing: 4px; font-variant-numeric: tabular-nums;
+}
+
+/* ── tab bar ─────────────────────────────────────────────────────────────── */
+nav.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--cth-cream-100);
+  box-shadow: inset 0 1px 0 var(--cth-ink-300);
+  padding: 6px max(8px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 6px) max(8px, env(safe-area-inset-left));
+}
+nav.tabs button {
+  appearance: none; border: 0; background: none; color: var(--cth-ink-500);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: 7px; line-height: 10px; text-transform: uppercase; min-height: 52px; padding: 6px 0 4px; position: relative;
+}
+nav.tabs button svg { width: 24px; height: 24px; shape-rendering: crispEdges; }
+nav.tabs button[aria-current="page"] { color: var(--cth-ink-900); background: var(--cth-lemon-light); box-shadow: inset 0 -2px 0 var(--cth-lemon); }
+nav.tabs .badge {
+  position: absolute; top: 2px; left: calc(50% + 8px);
+  min-width: 16px; height: 16px; padding: 0 4px;
+  background: var(--cth-coral); color: var(--cth-on-accent); font-size: 8px; line-height: 16px; text-align: center;
+  box-shadow: inset 0 0 0 1px var(--cth-ink-900);
+}
+
+#toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 88px);
+  background: var(--cth-ink-900); color: var(--cth-cream-50);
+  padding: 10px 14px; font-size: 14px; max-width: calc(100vw - 32px);
+  box-shadow: var(--cth-shadow-hard);
+}
+
+.offline-banner { background: var(--cth-coral-light); color: var(--cth-ink-900); box-shadow: inset 0 0 0 1px var(--cth-coral); padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
+
+/* Office switcher in the header: the title, as a menu. */
+select.switcher { flex: 1; min-width: 0; font: 12px/20px var(--display); text-transform: uppercase; padding: 6px 8px; }
+/* A tapped agent card is who the composer writes to. */
+button.agent { text-align: left; width: 100%; cursor: pointer; }
+.agent.chosen { box-shadow: inset 0 0 0 2px var(--cth-ink-900); }
+
+/*
+ * Monster Village. When the office reports world = monster-trainer the phone
+ * wears the trainer's field device: night-teal chrome, grass and sun accents,
+ * rounded cards with a thick outline and a drop edge. Same layout, same data.
+ * Palette in step with the Monster Trainer block of tokens.css.
+ */
+:root[data-world='monster-trainer'] {
+  --cth-cream-50: #eef7e2;
+  --cth-cream-100: #e4f1d6;
+  --cth-cream-200: #dcecc8;
+  --cth-cream-300: #c3dba8;
+  --cth-paper-100: #fcfff8;
+  --cth-paper-200: #edf6e4;
+  --cth-ink-900: #1c2b3a;
+  --cth-ink-700: #33475c;
+  --cth-ink-500: #536779;
+  --cth-ink-300: #7d92a4;
+  --cth-ink-100: #cbd8e0;
+  --cth-coral: #d9472f;  --cth-coral-light: #fbd9d0;
+  --cth-mint: #3f9a4b;   --cth-mint-light: #d6efd2;
+  --cth-sky: #2f8fc4;    --cth-sky-light: #d3e9f6;
+  --cth-lemon: #ffcf3f;  --cth-lemon-light: #fff1c2;
+  --cth-lilac: #8370d6;  --cth-lilac-light: #e4defa;
+  --cth-status-idle: #7d92a4;
+  --cth-status-working: #f0b400;
+  --cth-status-blocked: #d9472f;
+  --cth-status-success: #3f9a4b;
+  --cth-on-accent: #1c2b3a;
+  --mt-outline: #0b1a28;
+  --mt-night: #17324a;
+  --mt-night-light: #24506c;
+  --mt-berry-dark: #7a2318;
+  --cth-shadow-hard: 0 4px 0 var(--mt-outline);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-world='monster-trainer'] {
+    --cth-cream-50: #0e1a26;
+    --cth-cream-100: #132331;
+    --cth-cream-200: #1b3042;
+    --cth-cream-300: #26425a;
+    --cth-paper-100: #11202d;
+    --cth-paper-200: #182c3d;
+    --cth-ink-900: #e8f3e6;
+    --cth-ink-700: #c2d3c8;
+    --cth-ink-500: #9db0ab;
+    --cth-ink-300: #6f8792;
+    --cth-ink-100: #2b4257;
+    --cth-coral: #f0806c;  --cth-coral-light: #47241f;
+    --cth-mint: #7fd08a;   --cth-mint-light: #1c3a26;
+    --cth-sky: #74c0ea;    --cth-sky-light: #1a3548;
+    --cth-lemon: #ffd866;  --cth-lemon-light: #40371a;
+    --cth-lilac: #b0a2ef;  --cth-lilac-light: #2c2748;
+    --cth-status-idle: #6f8792;
+    --cth-status-working: #ffd866;
+    --cth-status-blocked: #f0806c;
+    --cth-status-success: #7fd08a;
+    --cth-on-accent: #0f2436;
+    --mt-outline: #050d15;
+    --mt-night: #0f2436;
+    --mt-night-light: #1b3a50;
+  }
+}
+[data-world='monster-trainer'] body {
+  background: linear-gradient(180deg, var(--mt-night-light) 0, var(--mt-night) 120px, var(--cth-cream-50) 120px) no-repeat, var(--cth-cream-50);
+}
+/* Header sits on the night bezel. */
+[data-world='monster-trainer'] .top h1 { color: #ffffff; text-shadow: 0 2px 0 var(--mt-outline); }
+[data-world='monster-trainer'] .sub { color: #cfe6ee; }
+[data-world='monster-trainer'] .screen > .sub { margin-bottom: 26px; }
+[data-world='monster-trainer'] .dot { border-radius: 50%; box-shadow: 0 0 0 2px var(--mt-outline); }
+[data-world='monster-trainer'] select.switcher { border-radius: 999px; background: var(--cth-lemon); color: #1c2b3a; box-shadow: inset 0 0 0 2px var(--mt-outline), 0 3px 0 var(--mt-outline); padding-inline: 14px; }
+
+[data-world='monster-trainer'] .card { border-radius: 16px; box-shadow: inset 0 0 0 3px var(--mt-outline), var(--cth-shadow-hard); padding: 16px; }
+[data-world='monster-trainer'] .tile,
+[data-world='monster-trainer'] .agent { border-radius: 14px; box-shadow: inset 0 0 0 2px var(--mt-outline), 0 3px 0 var(--mt-outline); }
+[data-world='monster-trainer'] .tile.alert { box-shadow: inset 0 0 0 2px var(--cth-coral), 0 3px 0 var(--mt-berry-dark); }
+[data-world='monster-trainer'] .agent.boss { background: var(--cth-lemon-light); box-shadow: inset 0 0 0 3px var(--cth-lemon), 0 3px 0 var(--mt-outline); }
+[data-world='monster-trainer'] .agent.chosen { box-shadow: inset 0 0 0 3px var(--cth-sky), 0 3px 0 var(--mt-outline); }
+[data-world='monster-trainer'] .chip { border-radius: 999px; padding-inline: 8px; }
+[data-world='monster-trainer'] .portrait { border-radius: 12px; background: var(--cth-mint-light); box-shadow: inset 0 0 0 2px var(--mt-outline); }
+[data-world='monster-trainer'] .section-title { color: var(--cth-mint); }
+[data-world='monster-trainer'] .screen > .section-title:first-of-type { color: var(--cth-mint); }
+
+[data-world='monster-trainer'] .bubble { border-radius: 14px; box-shadow: inset 0 0 0 3px var(--mt-outline); background: var(--cth-paper-100); }
+[data-world='monster-trainer'] .bubble::before {
+  left: -7px; top: 18px; width: 12px; height: 12px; background: var(--cth-paper-100);
+  box-shadow: -3px 3px 0 0 var(--mt-outline); transform: rotate(45deg); border-radius: 0 0 0 3px;
+}
+[data-world='monster-trainer'] .hero .bubble,
+[data-world='monster-trainer'] .screen.bare .top h1 { color: var(--cth-ink-900); text-shadow: none; }
+[data-world='monster-trainer'] .screen.bare .top h1 { color: #ffffff; text-shadow: 0 2px 0 var(--mt-outline); }
+
+[data-world='monster-trainer'] textarea,
+[data-world='monster-trainer'] input[type="text"],
+[data-world='monster-trainer'] select { border-radius: 12px; box-shadow: inset 0 0 0 2px var(--cth-ink-300); }
+[data-world='monster-trainer'] textarea:focus,
+[data-world='monster-trainer'] input:focus,
+[data-world='monster-trainer'] select:focus { box-shadow: inset 0 0 0 3px var(--cth-sky); }
+[data-world='monster-trainer'] .btn {
+  border-radius: 999px; min-height: 48px;
+  background: var(--cth-coral); color: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--mt-berry-dark), 0 4px 0 var(--mt-berry-dark);
+  transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-world='monster-trainer'] .btn:active { transform: translateY(3px); box-shadow: inset 0 0 0 2px var(--mt-berry-dark); }
+[data-world='monster-trainer'] .btn:disabled { background: var(--cth-cream-300); color: var(--cth-ink-500); box-shadow: inset 0 0 0 2px var(--cth-ink-300); }
+[data-world='monster-trainer'] .btn.ghost { background: var(--cth-paper-100); color: var(--cth-ink-900); box-shadow: inset 0 0 0 2px var(--mt-outline), 0 4px 0 var(--mt-outline); }
+[data-world='monster-trainer'] .btn.danger { background: var(--cth-paper-100); color: var(--cth-coral); box-shadow: inset 0 0 0 2px var(--cth-coral), 0 4px 0 var(--mt-berry-dark); }
+
+[data-world='monster-trainer'] .segments button { border-radius: 14px; box-shadow: inset 0 0 0 2px var(--mt-outline), 0 3px 0 var(--mt-outline); }
+[data-world='monster-trainer'] .segments button[aria-pressed="true"] { background: var(--cth-lemon); color: #1c2b3a; box-shadow: inset 0 0 0 2px var(--mt-outline), 0 3px 0 var(--mt-outline); }
+[data-world='monster-trainer'] .task.s-blocked { box-shadow: inset 6px 0 0 var(--cth-coral), inset 0 0 0 3px var(--mt-outline), var(--cth-shadow-hard); }
+[data-world='monster-trainer'] .task.s-doing { box-shadow: inset 6px 0 0 var(--cth-lemon), inset 0 0 0 3px var(--mt-outline), var(--cth-shadow-hard); }
+[data-world='monster-trainer'] .task.s-todo { box-shadow: inset 6px 0 0 var(--cth-sky), inset 0 0 0 3px var(--mt-outline), var(--cth-shadow-hard); }
+[data-world='monster-trainer'] .task.s-done { box-shadow: inset 6px 0 0 var(--cth-mint), inset 0 0 0 3px var(--mt-outline), var(--cth-shadow-hard); }
+[data-world='monster-trainer'] .md code,
+[data-world='monster-trainer'] .hint code,
+[data-world='monster-trainer'] .steps code { border-radius: 6px; }
+[data-world='monster-trainer'] .offline-banner { border-radius: 12px; box-shadow: inset 0 0 0 2px var(--cth-coral); }
+
+[data-world='monster-trainer'] nav.tabs {
+  background: linear-gradient(180deg, var(--mt-night-light), var(--mt-night));
+  box-shadow: inset 0 3px 0 var(--mt-outline), inset 0 5px 0 var(--cth-lemon);
+  padding-top: 12px;
+}
+[data-world='monster-trainer'] nav.tabs button { color: #cfe6ee; border-radius: 14px; margin-inline: 3px; }
+[data-world='monster-trainer'] nav.tabs button[aria-current="page"] { color: #1c2b3a; background: var(--cth-lemon); box-shadow: inset 0 0 0 2px var(--mt-outline), 0 3px 0 var(--mt-outline); }
+[data-world='monster-trainer'] nav.tabs .badge { border-radius: 999px; color: #ffffff; box-shadow: inset 0 0 0 2px var(--mt-outline); }
+[data-world='monster-trainer'] #toast { border-radius: 999px; background: var(--mt-night); color: #ffffff; box-shadow: inset 0 0 0 2px var(--mt-outline), 0 4px 0 var(--mt-outline); }
+@media (prefers-reduced-motion: reduce) { [data-world='monster-trainer'] .btn { transition: none; } }
+
+/*
+ * Monster Village motion. Springy and alive, like a handheld game: things pop
+ * in when the view changes, portraits bob, working monsters pulse. Entrances
+ * are gated by #app[data-enter] (set only when the view changes) and loops are
+ * phased from --clock, because the DOM is rebuilt on every refresh.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-world='monster-trainer'] { --spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+
+  @keyframes mt-rise { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes mt-pop { 0% { opacity: 0; transform: scale(0.7); } 100% { opacity: 1; transform: none; } }
+  @keyframes mt-drop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+  @keyframes mt-bar-up { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes mt-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  @keyframes mt-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.7; } }
+  @keyframes mt-blink { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.6); } }
+  @keyframes mt-ring { 0% { box-shadow: 0 0 0 2px var(--mt-outline), 0 0 0 2px var(--cth-status-success); } 100% { box-shadow: 0 0 0 2px var(--mt-outline), 0 0 0 9px transparent; } }
+  @keyframes mt-hop { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } 60% { transform: translateY(0); } 80% { transform: translateY(-2px); } }
+  @keyframes mt-icon { 0% { transform: scale(0.6) rotate(-12deg); } 60% { transform: scale(1.2) rotate(6deg); } 100% { transform: none; } }
+  @keyframes mt-toast { 0% { opacity: 0; transform: translate(-50%, 24px) scale(0.8); } 100% { opacity: 1; transform: translate(-50%, 0); } }
+  @keyframes mt-reveal { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @keyframes mt-drift { from { background-position: 0 0, 40px 30px; } to { background-position: 160px 0, 200px 30px; } }
+  @keyframes mt-alert { 0%, 100% { transform: none; } 50% { transform: scale(1.025); } }
+
+  /* A slow drift of light specks across the night bezel. */
+  [data-world='monster-trainer'] body::before {
+    content: ''; position: fixed; inset: 0 0 auto 0; height: 120px; pointer-events: none; z-index: 0; opacity: 0.5;
+    background:
+      radial-gradient(circle, #ffffff66 1.5px, transparent 2px) 0 0 / 160px 70px,
+      radial-gradient(circle, #ffe27a80 1px, transparent 1.6px) 40px 30px / 160px 90px;
+    animation: mt-drift 26s linear infinite;
+  }
+  [data-world='monster-trainer'] .screen { position: relative; z-index: 1; }
+  /* The screen now stacks above the specks, so the bar and the toast must stay above the screen. */
+  [data-world='monster-trainer'] nav.tabs { z-index: 5; }
+  [data-world='monster-trainer'] #toast { z-index: 6; }
+
+  /* Entrances: only when the view changed. */
+  [data-world='monster-trainer'] #app[data-enter] .top { animation: mt-drop 380ms var(--ease) backwards; }
+  [data-world='monster-trainer'] #app[data-enter] .sub { animation: mt-drop 380ms var(--ease) 60ms backwards; }
+  [data-world='monster-trainer'] #app[data-enter] .tile { animation: mt-pop 420ms var(--spring) backwards; }
+  [data-world='monster-trainer'] #app[data-enter] .tile:nth-child(2) { animation-delay: 50ms; }
+  [data-world='monster-trainer'] #app[data-enter] .tile:nth-child(3) { animation-delay: 100ms; }
+  [data-world='monster-trainer'] #app[data-enter] .tile:nth-child(4) { animation-delay: 150ms; }
+  [data-world='monster-trainer'] #app[data-enter] .tile:nth-child(5) { animation-delay: 200ms; }
+  [data-world='monster-trainer'] #app[data-enter] .tile:nth-child(6) { animation-delay: 250ms; }
+  [data-world='monster-trainer'] #app[data-enter] .card { animation: mt-rise 460ms var(--ease) 120ms backwards; }
+  [data-world='monster-trainer'] #app[data-enter] .card + .card { animation-delay: 190ms; }
+  [data-world='monster-trainer'] #app[data-enter] .card + .card + .card { animation-delay: 260ms; }
+  [data-world='monster-trainer'] #app[data-enter] .card + .card + .card + .card { animation-delay: 330ms; }
+  [data-world='monster-trainer'] #app[data-enter] .section-title { animation: mt-drop 360ms var(--ease) 100ms backwards; }
+  [data-world='monster-trainer'] #app[data-enter] .agent { animation: mt-pop 420ms var(--spring) 260ms backwards; }
+  [data-world='monster-trainer'] #app[data-enter] .agent:nth-child(2) { animation-delay: 310ms; }
+  [data-world='monster-trainer'] #app[data-enter] .agent:nth-child(3) { animation-delay: 360ms; }
+  [data-world='monster-trainer'] #app[data-enter] .agent:nth-child(4) { animation-delay: 410ms; }
+  [data-world='monster-trainer'] #app[data-enter] .agent:nth-child(n + 5) { animation-delay: 460ms; }
+  [data-world='monster-trainer'] #app[data-enter] .segments button { animation: mt-pop 380ms var(--spring) backwards; }
+  [data-world='monster-trainer'] #app[data-enter] .segments button:nth-child(2) { animation-delay: 50ms; }
+  [data-world='monster-trainer'] #app[data-enter] .segments button:nth-child(3) { animation-delay: 100ms; }
+  [data-world='monster-trainer'] #app[data-enter] .segments button:nth-child(4) { animation-delay: 150ms; }
+  [data-world='monster-trainer'] #app[data-enter] .bubble { transform-origin: 0 50%; animation: mt-pop 420ms var(--spring) 320ms backwards; }
+  [data-world='monster-trainer'] #app[data-enter='screen'] nav.tabs { animation: mt-bar-up 420ms var(--ease) backwards; }
+  [data-world='monster-trainer'] #app[data-enter] nav.tabs button[aria-current="page"] svg { animation: mt-icon 420ms var(--spring) backwards; }
+
+  /* Touch: everything you can press gives a little. */
+  [data-world='monster-trainer'] nav.tabs button { transition: transform 160ms var(--spring), background-color 160ms ease, color 160ms ease; }
+  [data-world='monster-trainer'] nav.tabs button:active { transform: scale(0.9); }
+  [data-world='monster-trainer'] button.agent,
+  [data-world='monster-trainer'] .segments button,
+  [data-world='monster-trainer'] .task summary { transition: transform 160ms var(--spring); }
+  [data-world='monster-trainer'] button.agent:active,
+  [data-world='monster-trainer'] .segments button:active { transform: scale(0.95); }
+  [data-world='monster-trainer'] textarea,
+  [data-world='monster-trainer'] input[type="text"],
+  [data-world='monster-trainer'] select { transition: box-shadow 160ms ease; }
+  [data-world='monster-trainer'] .task[open] .detail { animation: mt-reveal 260ms var(--ease); }
+
+  /* Life: loops phased from the wall clock (periods divide 60 s). */
+  [data-world='monster-trainer'] .agent .portrait,
+  [data-world='monster-trainer'] .asker .portrait,
+  [data-world='monster-trainer'] .hero .portrait { animation: mt-bob 3s ease-in-out var(--clock, 0s) infinite; }
+  [data-world='monster-trainer'] .agent:nth-child(even) .portrait { animation-duration: 4s; }
+  [data-world='monster-trainer'] .dot.busy { animation: mt-pulse 1.5s ease-in-out var(--clock, 0s) infinite; }
+  [data-world='monster-trainer'] .dot.off { animation: mt-blink 1s ease-in-out var(--clock, 0s) infinite; }
+  [data-world='monster-trainer'] .top .dot.on { animation: mt-ring 2s ease-out var(--clock, 0s) infinite; }
+  [data-world='monster-trainer'] .tile.alert { animation: mt-alert 2s ease-in-out var(--clock, 0s) infinite; }
+  [data-world='monster-trainer'] #app[data-enter] .tile.alert { animation: mt-pop 420ms var(--spring) 100ms backwards, mt-alert 2s ease-in-out 600ms infinite; }
+  [data-world='monster-trainer'] nav.tabs .badge { animation: mt-hop 2s ease-in-out var(--clock, 0s) infinite; }
+  [data-world='monster-trainer'] #toast:not([hidden]) { animation: mt-toast 360ms var(--spring) backwards; }
+}

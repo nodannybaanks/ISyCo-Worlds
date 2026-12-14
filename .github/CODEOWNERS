@@ -1,0 +1,22 @@
+# Every pull request routes a review request to the current ISyCo Worlds maintainer.
+# Provenance credit in CONTRIBUTORS.md does not imply code ownership.
+
+* @DannyBaanks
+
+# Release, signing and CI plumbing.
+/.github/workflows/    @DannyBaanks
+/electron-builder.yml  @DannyBaanks
+/RELEASE.md            @DannyBaanks
+/RELEASE-CHECKLIST.md  @DannyBaanks
+
+# Licensing and attribution.
+/LICENSE                               @DannyBaanks
+/LICENSE-ASSETS                        @DannyBaanks
+/src/renderer/src/assets/ATTRIBUTION.md @DannyBaanks
+
+# Security and privacy surface.
+/SECURITY.md   @DannyBaanks
+/TELEMETRY.md  @DannyBaanks
+
+# Public project credit.
+/CONTRIBUTORS.md @DannyBaanks

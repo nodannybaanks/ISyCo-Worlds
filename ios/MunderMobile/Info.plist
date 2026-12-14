@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>es</string>
+	<key>CFBundleDisplayName</key>
+	<string>Munder</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+	<!-- Press Start 2P, the app's display face (SIL OFL 1.1: see
+	     src/renderer/src/assets/fonts/LICENSE.txt). -->
+	<key>UIAppFonts</key>
+	<array>
+		<string>Media/Fonts/PressStart2P-Regular.ttf</string>
+	</array>
+	<!-- The link daemon speaks plain http on the LAN and over Tailscale. Every
+	     call is sealed end to end (ChaCha20-Poly1305); over Tailscale it also
+	     rides WireGuard. Tailscale's 100.64/10 is not "local" for ATS, hence
+	     the arbitrary-loads exception on top of local networking. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<!-- Only NSAllowsArbitraryLoads. With NSAllowsLocalNetworking also
+		     present, iOS 10+ IGNORES NSAllowsArbitraryLoads and allows plain
+		     HTTP to local hosts only, which blocks the office's Tailscale
+		     address (100.64.0.0/10). The office speaks HTTP with the payload
+		     encrypted end to end by RemoteCrypto, so the transport is not
+		     where the secrecy lives. See test/ios-ats.test.cjs. -->
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Munder usa Face ID para que solo tú puedas ver y manejar tu oficina desde este celular.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Munder se conecta a tu oficina Munder en tu red local.</string>
+</dict>
+</plist>
