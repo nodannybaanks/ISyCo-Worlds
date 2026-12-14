@@ -9,6 +9,7 @@ const L = require('./lib-link.cjs');
 
 const HELP = `worlds link — enlaza oficinas (Michael ↔ Michael) por tu red o por Tailscale
 
+  worlds link lab <archivo.sqlite>  Tablero ficticio local de ISyHive (solo lectura)
   worlds link conectar          Todo en uno: enciende, busca oficinas y empareja
   worlds link                   Estado: esta oficina, las enlazadas y solicitudes
   worlds link encender | apagar Servidor del enlace en segundo plano (puerto ${L.DEFAULT_PORT})
@@ -56,6 +57,13 @@ function looksLikeAddress(s) {
 
 async function runLink(args, h) {
   const { say, die, st, C, select, ask, IS_TTY, scriptPath, version } = h;
+  if (args[0] === 'lab') {
+    if (args.length !== 2) return die('worlds link lab <archivo.sqlite>');
+    try {
+      const board = require('./lib-lab-board.cjs').readBoard(args[1]);
+      return say(JSON.stringify(board));
+    } catch (error) { return die(error.message); }
+  }
   const sub = (args.shift() || 'estado').toLowerCase();
   const yes = args.includes('--si') || args.includes('--yes');
   const rest = args.filter((a) => a !== '--si' && a !== '--yes');
